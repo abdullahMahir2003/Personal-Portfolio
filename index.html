@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Personal Portfolio | BICT Undergraduate</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Space Grotesk, Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            display: ['"Space Grotesk"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            obsidian: '#0b0f19',
+            slateCard: '#111827',
+            slateBorder: '#1f2937',
+            emeraldAccent: '#10b981',
+            amberAccent: '#f59e0b',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Subtle background grid pattern & custom scrollbars */
+    body {
+      background-color: #0b0f19;
+      color: #f3f4f6;
+      background-image: 
+        radial-gradient(circle at 15% 15%, rgba(16, 185, 129, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 85% 30%, rgba(245, 158, 11, 0.06) 0%, transparent 40%),
+        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+    }
+
+    /* Glassmorphism utility */
+    .glass-nav {
+      background: rgba(11, 15, 25, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .card-glow:hover {
+      box-shadow: 0 10px 35px -10px rgba(16, 185, 129, 0.18);
+      border-color: rgba(16, 185, 129, 0.45);
+    }
+
+    /* Print styling for clean CV PDF export */
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #cv-printable-area, #cv-printable-area * {
+        visibility: visible;
+      }
+      #cv-printable-area {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        background: #ffffff !important;
+        color: #111827 !important;
+        padding: 20px !important;
+        box-shadow: none !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-emerald-500/30 selection:text-emerald-200 overflow-x-hidden">
+
+  <!-- ==================== STICKY GLASSMORPHIC NAVBAR ==================== -->
+  <header class="fixed top-0 left-0 right-0 z-40 glass-nav border-b border-slate-800/80 transition-all duration-300">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        
+        <!-- Brand / Logo -->
+        <a href="#home" class="flex items-center gap-2.5 group">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-700 flex items-center justify-center text-obsidian font-display font-bold text-lg shadow-lg shadow-emerald-500/20 group-hover:scale-105 transition-transform">
+            &lt;/&gt;
+          </div>
+          <div>
+            <span class="font-display font-bold text-lg sm:text-xl tracking-tight text-white">Personal<span class="text-emerald-400">Portfolio</span></span>
+            <span class="hidden sm:block text-[11px] font-mono text-slate-400 -mt-1">Bachelor of ICT</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links (Exact Requested Focus: Home, About, Education, Skills & Contact Us button) -->
+        <nav class="hidden md:flex items-center gap-8">
+          <a href="#home" class="nav-link text-sm font-medium text-emerald-400 transition-colors">Home</a>
+          <a href="#about" class="nav-link text-sm font-medium text-slate-300 hover:text-emerald-400 transition-colors">About</a>
+          <a href="#education" class="nav-link text-sm font-medium text-slate-300 hover:text-emerald-400 transition-colors">Education</a>
+          <a href="#skills" class="nav-link text-sm font-medium text-slate-300 hover:text-emerald-400 transition-colors">Skills</a>
+          <a href="#projects" class="nav-link text-sm font-medium text-slate-300 hover:text-emerald-400 transition-colors">Projects</a>
+          <a href="#contact" class="ml-2 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-obsidian font-semibold text-sm shadow-lg shadow-emerald-500/20 hover:shadow-emerald-500/35 transition-all active:scale-95">
+            <span>Contact Us</span>
+            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+          </a>
+        </nav>
+
+        <!-- Mobile Menu Toggle Button -->
+        <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 hover:text-emerald-400 focus:outline-none">
+          <i data-lucide="menu" id="menu-icon" class="w-6 h-6"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Dropdown -->
+    <div id="mobile-menu" class="hidden md:hidden bg-slate-950/95 border-b border-slate-800 px-4 pt-3 pb-6 space-y-2">
+      <a href="#home" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-emerald-400 bg-emerald-500/10">Home</a>
+      <a href="#about" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-300 hover:bg-slate-900 hover:text-emerald-400">About</a>
+      <a href="#education" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-300 hover:bg-slate-900 hover:text-emerald-400">Education</a>
+      <a href="#skills" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-300 hover:bg-slate-900 hover:text-emerald-400">Skills</a>
+      <a href="#projects" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-300 hover:bg-slate-900 hover:text-emerald-400">Projects</a>
+      <div class="pt-2">
+        <a href="#contact" class="mobile-nav-link flex items-center justify-center gap-2 w-full px-5 py-3 rounded-xl bg-emerald-500 text-obsidian font-semibold text-base shadow-lg shadow-emerald-500/20">
+          <span>Contact Us</span>
+          <i data-lucide="send" class="w-4 h-4"></i>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== HERO SECTION (HOME) ==================== -->
+  <section id="home" class="pt-28 pb-20 sm:pt-36 sm:pb-28 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      
+      <!-- Left Column: Intro & CTAs -->
+      <div class="lg:col-span-7 space-y-6">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 font-mono text-xs sm:text-sm">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span>BICT Undergraduate • Available for Internships</span>
+        </div>
+
+        <h1 class="font-display font-bold text-4xl sm:text-5xl lg:text-6xl tracking-tight text-white leading-[1.12]">
+          Building Structured <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-teal-300 to-amber-400">Software Systems</span> with Precision.
+        </h1>
+
+        <p class="text-slate-400 text-base sm:text-lg leading-relaxed max-w-2xl">
+          Hi, I'm <strong class="text-white font-semibold">Mahir Abdullah</strong> — a passionate university BICT student specializing in Object-Oriented Design, <span class="text-emerald-400 font-mono text-sm">Java</span> console architectures, and <span class="text-amber-400 font-mono text-sm">C# .NET</span> desktop applications.
+        </p>
+
+        <!-- Primary Action Buttons -->
+        <div class="flex flex-wrap items-center gap-4 pt-2">
+          <a href="#projects" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-obsidian font-semibold text-sm sm:text-base shadow-lg shadow-emerald-500/25 transition-all hover:-translate-y-0.5">
+            <i data-lucide="folder-git-2" class="w-5 h-5"></i>
+            <span>Explore Projects</span>
+          </a>
+
+          <a href="assets/Mahir_Abdullah_CV.pdf" target="_blank" rel="noopener" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white border border-slate-700 hover:border-amber-400/50 font-semibold text-sm sm:text-base transition-all hover:-translate-y-0.5">
+            <i data-lucide="file-text" class="w-5 h-5 text-amber-400"></i>
+            <span>View & Download CV</span>
+          </a>
+        </div>
+
+        <!-- Quick Tech Highlights -->
+        <div class="pt-4 flex flex-wrap items-center gap-3 text-xs font-mono text-slate-400">
+          <span class="px-3 py-1.5 rounded-lg bg-slate-900/90 border border-slate-800">Java SE / OOP</span>
+          <span class="px-3 py-1.5 rounded-lg bg-slate-900/90 border border-slate-800">C# Windows Forms</span>
+          <span class="px-3 py-1.5 rounded-lg bg-slate-900/90 border border-slate-800">SQL & Relational DB</span>
+          <span class="px-3 py-1.5 rounded-lg bg-slate-900/90 border border-slate-800">System Architecture</span>
+        </div>
+      </div>
+
+      <!-- Right Column: Profile Photo + Developer Terminal -->
+      <div class="lg:col-span-5 space-y-6">
+        <div class="rounded-2xl bg-slate-900/90 border border-slate-800 shadow-2xl overflow-hidden max-w-sm mx-auto">
+          <img src="assets/profile-photo.webp" alt="Mahir Abdullah" class="w-full h-[360px] object-cover object-top" />
+          <div class="px-5 py-4 border-t border-slate-800">
+            <h2 class="font-display font-bold text-xl text-white">Mahir Abdullah</h2>
+            <p class="text-sm text-emerald-400 mt-1">Aspiring Software Developer</p>
+          </div>
+        </div>
+        <div class="rounded-2xl bg-slate-900/90 border border-slate-800 shadow-2xl overflow-hidden backdrop-blur-sm">
+          <!-- Window Title Bar -->
+          <div class="px-4 py-3 bg-slate-950 border-b border-slate-800 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="w-3 h-3 rounded-full bg-rose-500/80"></span>
+              <span class="w-3 h-3 rounded-full bg-amber-400/80"></span>
+              <span class="w-3 h-3 rounded-full bg-emerald-500/80"></span>
+            </div>
+            <span class="font-mono text-xs text-slate-400">StudentProfile.java</span>
+            <span class="text-xs font-mono text-emerald-400">UTF-8</span>
+          </div>
+
+          <!-- Code Snippet Representation -->
+          <div class="p-5 sm:p-6 font-mono text-xs sm:text-sm leading-relaxed overflow-x-auto">
+            <p class="text-slate-500">// Core Developer Identity</p>
+            <p><span class="text-amber-400">public class</span> <span class="text-emerald-400">SoftwareEngineer</span> {</p>
+            <div class="pl-4 space-y-1.5 my-2">
+              <p><span class="text-slate-400">String</span> name = <span class="text-emerald-300">"Mahir Abdullah"</span>;</p>
+              <p><span class="text-slate-400">String</span> degree = <span class="text-emerald-300">"BICT (Hons)"</span>;</p>
+              <p><span class="text-slate-400">String[]</span> coreStack = {</p>
+              <p class="pl-4 text-amber-300">"Java Console", "C# WinForms", "SQL"</p>
+              <p>};</p>
+              <p><span class="text-slate-400">String[]</span> keySystems = {</p>
+              <p class="pl-4 text-emerald-300">"Student Campus Registration System (Java)"<span class="text-slate-400">,</span></p>
+              <p class="pl-4 text-emerald-300">"Village Managment System (C#)"</p>
+              <p>};</p>
+            </div>
+            <p>}</p>
+          </div>
+
+          <!-- Status Footer inside Terminal -->
+          <div class="px-5 py-3 bg-emerald-500/10 border-t border-slate-800 flex items-center justify-between text-xs font-mono">
+            <span class="text-emerald-400 flex items-center gap-1.5">
+              <i data-lucide="check-circle-2" class="w-4 h-4"></i> Build Successful
+            </span>
+            <span class="text-slate-400">Ready to Collaborate</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== ABOUT SECTION ==================== -->
+  <section id="about" class="py-20 px-4 sm:px-6 lg:px-8 border-t border-slate-800/70 bg-slate-950/40">
+    <div class="max-w-6xl mx-auto">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest text-emerald-400">// 01. About Me</span>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mt-2">Engineering Problem-Solver &amp; Academic Builder</h2>
+        </div>
+        <p class="text-slate-400 text-sm max-w-md">Focused on clean architecture, maintainable Object-Oriented code, and practical academic software systems.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Narrative Card -->
+        <div class="lg:col-span-7 p-6 sm:p-8 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-5">
+          <p class="text-slate-300 leading-relaxed text-base">
+            I am an undergraduate BICT student driven by the challenge of translating complex academic and administrative workflows into reliable, user-friendly software solutions. My academic foundation emphasizes strong Object-Oriented Programming (OOP) principles, relational database design, and structured system analysis.
+          </p>
+          <p class="text-slate-300 leading-relaxed text-base">
+            Through my university coursework and hands-on development, I have engineered both <strong class="text-emerald-400 font-medium">console-based Java applications</strong>—focusing on core logic, data structures, and file/database persistence—and <strong class="text-amber-400 font-medium">Windows desktop applications in C#</strong> featuring rich graphical user interfaces and SQL integration.
+          </p>
+          <div class="pt-3 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="flex items-start gap-3 p-3.5 rounded-xl bg-slate-950/70 border border-slate-800/80">
+              <i data-lucide="cpu" class="w-5 h-5 text-emerald-400 shrink-0 mt-0.5"></i>
+              <div>
+                <h4 class="font-semibold text-white text-sm">Clean OOP Architecture</h4>
+                <p class="text-xs text-slate-400 mt-0.5">Modular classes, encapsulation, and scalable code structure.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3 p-3.5 rounded-xl bg-slate-950/70 border border-slate-800/80">
+              <i data-lucide="database" class="w-5 h-5 text-amber-400 shrink-0 mt-0.5"></i>
+              <div>
+                <h4 class="font-semibold text-white text-sm">Data-Driven Desktop Apps</h4>
+                <p class="text-xs text-slate-400 mt-0.5">Seamless CRUD workflows connecting UI forms to relational databases.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Highlights / Stats Grid -->
+        <div class="lg:col-span-5 grid grid-cols-2 gap-4">
+          <div class="p-6 rounded-2xl bg-slate-900/80 border border-slate-800 card-glow transition-all">
+            <div class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center mb-4">
+              <i data-lucide="layers" class="w-5 h-5"></i>
+            </div>
+            <div class="font-display font-bold text-3xl text-white">02+</div>
+            <div class="text-sm text-slate-400 mt-1">Flagship Research Systems</div>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-slate-900/80 border border-slate-800 card-glow transition-all">
+            <div class="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center mb-4">
+              <i data-lucide="code-2" class="w-5 h-5"></i>
+            </div>
+            <div class="font-display font-bold text-3xl text-white">Java &amp; C#</div>
+            <div class="text-sm text-slate-400 mt-1">Primary Core Stacks</div>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-slate-900/80 border border-slate-800 card-glow transition-all">
+            <div class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center mb-4">
+              <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+            </div>
+            <div class="font-display font-bold text-3xl text-white">BICT (Hons)</div>
+            <div class="text-sm text-slate-400 mt-1">University Undergraduate</div>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-slate-900/80 border border-slate-800 card-glow transition-all">
+            <div class="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center mb-4">
+              <i data-lucide="terminal" class="w-5 h-5"></i>
+            </div>
+            <div class="font-display font-bold text-3xl text-white">100%</div>
+            <div class="text-sm text-slate-400 mt-1">Dedicated to Clean Code</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== EDUCATION SECTION (UNIVERSITY DETAILS) ==================== -->
+  <section id="education" class="py-20 px-4 sm:px-6 lg:px-8 border-t border-slate-800/70">
+    <div class="max-w-6xl mx-auto">
+      <div class="mb-12">
+        <span class="font-mono text-xs uppercase tracking-widest text-amber-400">// 02. Academic Background</span>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mt-2">University Education &amp; Coursework</h2>
+        <p class="text-slate-400 text-sm sm:text-base mt-2 max-w-2xl">
+          My academic journey in computing and software development. <span class="text-slate-500 italic">(Customize the bracketed university details below with your exact campus info.)</span>
+        </p>
+      </div>
+
+      <!-- Education Timeline -->
+      <div class="relative border-l-2 border-emerald-500/40 ml-3 sm:ml-6 space-y-10 pl-6 sm:pl-10">
+        
+        <!-- University Card -->
+        <div class="relative p-6 sm:p-8 rounded-2xl bg-slate-900/90 border border-slate-800 card-glow transition-all">
+          <!-- Timeline Dot -->
+          <span class="absolute -left-[33px] sm:-left-[49px] top-8 w-4 h-4 rounded-full bg-emerald-400 ring-4 ring-obsidian"></span>
+          
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full text-xs font-mono bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 mb-2">
+                2025 – Present (Undergraduate)
+              </span>
+              <h3 class="font-display font-bold text-xl sm:text-2xl text-white">
+                Bachelor of Information and Communication Technology (Honours) – BICT (Hons)
+              </h3>
+              <p class="text-amber-400 font-medium text-sm sm:text-base flex items-center gap-2 mt-1">
+                <i data-lucide="building-2" class="w-4 h-4"></i>
+                <span>Faculty of Technological Studies, University of Vavuniya</span>
+              </p>
+            </div>
+            <div class="text-left sm:text-right font-mono text-xs text-slate-400 bg-slate-950 px-4 py-2.5 rounded-xl border border-slate-800">
+              <div>Status: <span class="text-emerald-400">Active Student</span></div>
+              <div class="mt-0.5">Focus: <span class="text-white">Desktop &amp; Enterprise Systems</span></div>
+            </div>
+          </div>
+
+          <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-5">
+            Pursuing comprehensive training in software lifecycle engineering, object-oriented system modeling, database administration, and desktop GUI application development. Designed and implemented the <strong class="text-white">Student Campus Registration System</strong> across both Java Console and C# Windows platforms as key academic milestones.
+          </p>
+
+          <!-- Key University Modules -->
+          <div>
+            <h4 class="text-xs font-mono uppercase tracking-wider text-slate-400 mb-3">Relevant University Modules &amp; Coursework:</h4>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-xs font-mono text-slate-300">Object-Oriented Programming (Java)</span>
+              <span class="px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-xs font-mono text-slate-300">Visual Application Development (C# .NET)</span>
+              <span class="px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-xs font-mono text-slate-300">Database Management Systems (SQL)</span>
+              <span class="px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-xs font-mono text-slate-300">Data Structures &amp; Algorithms</span>
+              <span class="px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-xs font-mono text-slate-300">Software Engineering Principles</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Secondary / Pre-University Card -->
+        <div class="relative p-6 sm:p-7 rounded-2xl bg-slate-900/60 border border-slate-800/80">
+          <span class="absolute -left-[33px] sm:-left-[49px] top-7 w-4 h-4 rounded-full bg-amber-400 ring-4 ring-obsidian"></span>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full text-xs font-mono bg-amber-500/10 text-amber-400 border border-amber-500/20 mb-2">
+                Completed Prior to University
+              </span>
+              <h3 class="font-display font-bold text-lg sm:text-xl text-white">G.C.E. Advanced Level / Foundation in Computing</h3>
+              <p class="text-slate-400 text-sm mt-1">Mutur Central College</p>
+            </div>
+            <span class="font-mono text-xs text-slate-400">Information &amp; Communication Technology</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SKILLS SECTION ==================== -->
+  <section id="skills" class="py-20 px-4 sm:px-6 lg:px-8 border-t border-slate-800/70 bg-slate-950/40">
+    <div class="max-w-6xl mx-auto">
+      <div class="mb-12">
+        <span class="font-mono text-xs uppercase tracking-widest text-emerald-400">// 03. Technical Arsenal</span>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mt-2">Skills &amp; Technologies</h2>
+        <p class="text-slate-400 text-sm sm:text-base mt-2 max-w-2xl">
+          Core programming languages, desktop frameworks, and database tools utilized across my university projects.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        
+        <!-- Category 1: Core Languages -->
+        <div class="p-6 rounded-2xl bg-slate-900/90 border border-slate-800 card-glow transition-all">
+          <div class="flex items-center gap-3 mb-6">
+            <div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center">
+              <i data-lucide="terminal-square" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-display font-bold text-lg text-white">Programming Languages</h3>
+          </div>
+
+          <div class="space-y-4">
+            <div>
+              <div class="flex justify-between text-sm mb-1.5">
+                <span class="font-medium text-white">Java (SE &amp; OOP)</span>
+                <span class="font-mono text-xs text-emerald-400">90%</span>
+              </div>
+              <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+                <div class="h-full bg-gradient-to-r from-emerald-500 to-teal-400 rounded-full" style="width: 90%"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between text-sm mb-1.5">
+                <span class="font-medium text-white">C# (.NET)</span>
+                <span class="font-mono text-xs text-amber-400">88%</span>
+              </div>
+              <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+                <div class="h-full bg-gradient-to-r from-amber-500 to-yellow-400 rounded-full" style="width: 88%"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between text-sm mb-1.5">
+                <span class="font-medium text-white">SQL (T-SQL / MySQL)</span>
+                <span class="font-mono text-xs text-emerald-400">82%</span>
+              </div>
+              <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+                <div class="h-full bg-gradient-to-r from-emerald-500 to-teal-400 rounded-full" style="width: 82%"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between text-sm mb-1.5">
+                <span class="font-medium text-white">HTML5 / CSS3 / JS</span>
+                <span class="font-mono text-xs text-slate-400">78%</span>
+              </div>
+              <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+                <div class="h-full bg-slate-500 rounded-full" style="width: 78%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Category 2: Desktop & Backend Frameworks -->
+        <div class="p-6 rounded-2xl bg-slate-900/90 border border-slate-800 card-glow transition-all">
+          <div class="flex items-center gap-3 mb-6">
+            <div class="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center">
+              <i data-lucide="app-window" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-display font-bold text-lg text-white">Frameworks &amp; Platforms</h3>
+          </div>
+
+          <div class="flex flex-wrap gap-2.5">
+            <span class="px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-800 text-sm text-slate-200 flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-amber-400"></span> .NET Windows Forms
+            </span>
+            <span class="px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-800 text-sm text-slate-200 flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span> Java Console / CLI
+            </span>
+            <span class="px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-800 text-sm text-slate-200 flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-amber-400"></span> ADO.NET Data Access
+            </span>
+            <span class="px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-800 text-sm text-slate-200 flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span> JDBC &amp; File I/O
+            </span>
+            <span class="px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-800 text-sm text-slate-200 flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-slate-400"></span> Collections Framework
+            </span>
+          </div>
+        </div>
+
+        <!-- Category 3: Tools & Software Practices -->
+        <div class="p-6 rounded-2xl bg-slate-900/90 border border-slate-800 card-glow transition-all">
+          <div class="flex items-center gap-3 mb-6">
+            <div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center">
+              <i data-lucide="wrench" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-display font-bold text-lg text-white">IDEs, Tools &amp; Concepts</h3>
+          </div>
+
+          <div class="flex flex-wrap gap-2.5">
+            <span class="px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-800 text-sm text-slate-200">Visual Studio 2022</span>
+            <span class="px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-800 text-sm text-slate-200">IntelliJ IDEA / NetBeans</span>
+            <span class="px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-800 text-sm text-slate-200">MS SQL Server</span>
+            <span class="px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-800 text-sm text-slate-200">Git &amp; GitHub</span>
+            <span class="px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-800 text-sm text-slate-200">OOP &amp; Design Patterns</span>
+            <span class="px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-800 text-sm text-slate-200">UML &amp; ERD Modeling</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FEATURED PROJECTS SECTION ==================== -->
+  <section id="projects" class="py-20 px-4 sm:px-6 lg:px-8 border-t border-slate-800/70">
+    <div class="max-w-6xl mx-auto">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest text-amber-400">// 04. Featured Software Systems</span>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mt-2">University Engineering Projects</h2>
+        </div>
+        <p class="text-slate-400 text-sm max-w-md">
+          Click <strong class="text-emerald-400">Interactive Demo / Architecture</strong> on either project to inspect its system workflow and interface preview.
+        </p>
+      </div>
+
+      <!-- Two Featured Project Cards -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        
+        <!-- PROJECT 1: Student Research System (Java Console) -->
+        <article class="rounded-2xl bg-slate-900/90 border border-slate-800 overflow-hidden flex flex-col justify-between card-glow transition-all group">
+          <div>
+            <!-- Visual Header Banner -->
+            <div class="h-48 bg-gradient-to-br from-slate-950 via-emerald-950/40 to-slate-900 border-b border-slate-800 p-6 flex flex-col justify-between relative overflow-hidden">
+              <div class="flex items-center justify-between z-10">
+                <span class="px-3 py-1 rounded-full text-xs font-mono bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                  Java Console Application
+                </span>
+                <div class="w-10 h-10 rounded-xl bg-slate-900/90 border border-slate-700 flex items-center justify-center text-emerald-400">
+                  <i data-lucide="terminal" class="w-5 h-5"></i>
+                </div>
+              </div>
+
+              <!-- Mini Terminal Preview Graphic -->
+              <div class="font-mono text-xs text-emerald-400/90 bg-obsidian/85 border border-slate-800 rounded-xl p-3 z-10">
+                <div>$ java -jar StudentCampusRegistrationSystem.jar</div>
+                <div class="text-slate-400 mt-1">[1] Register Campus Application  [2] Assign Academic Advisor</div>
+                <div class="text-slate-400">[3] Track Application Status     [4] Generate Report</div>
+              </div>
+            </div>
+
+            <!-- Content Body -->
+            <div class="p-6 sm:p-8">
+              <h3 class="font-display font-bold text-2xl text-white group-hover:text-emerald-400 transition-colors">
+                Student Campus Registration System (Java Console)
+              </h3>
+              <p class="text-slate-300 text-sm sm:text-base leading-relaxed mt-3">
+                A structured, menu-driven Java command-line application engineered to streamline university student campus registration management. Built strictly with Object-Oriented principles (encapsulation, inheritance, and polymorphism), it handles application registration, advisor allocation, milestone tracking, and persistent record storage.
+              </p>
+
+              <!-- Key Features List -->
+              <ul class="mt-5 space-y-2 text-sm text-slate-400">
+                <li class="flex items-center gap-2">
+                  <i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+                  <span>Role-based console menus for Students, Supervisors &amp; Coordinators</span>
+                </li>
+                <li class="flex items-center gap-2">
+                  <i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+                  <span>Exception handling &amp; robust input validation for error-free CLI operation</span>
+                </li>
+                <li class="flex items-center gap-2">
+                  <i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+                  <span>Persistent data storage via File Serialization / JDBC database integration</span>
+                </li>
+              </ul>
+
+              <!-- Tech Stack Tags -->
+              <div class="flex flex-wrap gap-2 mt-6">
+                <span class="px-2.5 py-1 rounded-md bg-slate-950 border border-slate-800 font-mono text-xs text-emerald-400">Java SE</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-950 border border-slate-800 font-mono text-xs text-slate-300">OOP Architecture</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-950 border border-slate-800 font-mono text-xs text-slate-300">Collections API</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-950 border border-slate-800 font-mono text-xs text-slate-300">File I/O / JDBC</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card Footer Action -->
+          <div class="px-6 sm:px-8 py-4 bg-slate-950/60 border-t border-slate-800 flex items-center justify-between gap-4">
+            <button onclick="openProjectModal('java')" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500 text-emerald-400 hover:text-obsidian border border-emerald-500/30 font-semibold text-sm transition-all">
+              <i data-lucide="play" class="w-4 h-4"></i>
+              <span>Interactive Console Preview &amp; Details</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- PROJECT 2: Village Management System (Windows Application C#) -->
+        <article class="rounded-2xl bg-slate-900/90 border border-slate-800 overflow-hidden flex flex-col justify-between card-glow transition-all group">
+          <div>
+            <!-- Visual Header Banner -->
+            <div class="h-48 bg-gradient-to-br from-slate-950 via-amber-950/35 to-slate-900 border-b border-slate-800 p-6 flex flex-col justify-between relative overflow-hidden">
+              <div class="flex items-center justify-between z-10">
+                <span class="px-3 py-1 rounded-full text-xs font-mono bg-amber-500/20 text-amber-300 border border-amber-500/30">
+                  C# Windows Desktop App
+                </span>
+                <div class="w-10 h-10 rounded-xl bg-slate-900/90 border border-slate-700 flex items-center justify-center text-amber-400">
+                  <i data-lucide="monitor" class="w-5 h-5"></i>
+                </div>
+              </div>
+
+              <!-- Mini WinForms GUI Mockup Graphic -->
+              <div class="bg-obsidian/90 border border-slate-800 rounded-xl p-3 z-10">
+                <div class="flex items-center justify-between border-b border-slate-800 pb-1.5 mb-2">
+                  <span class="font-mono text-[11px] text-amber-400">VillageManagementSystem.exe — Dashboard</span>
+                  <div class="flex gap-1">
+                    <span class="w-2 h-2 rounded-full bg-slate-600"></span>
+                    <span class="w-2 h-2 rounded-full bg-slate-600"></span>
+                  </div>
+                </div>
+                <div class="grid grid-cols-3 gap-2 text-[11px] font-mono text-center">
+                  <div class="bg-slate-900 py-1 rounded text-emerald-400">Proposals: 48</div>
+                  <div class="bg-slate-900 py-1 rounded text-amber-400">Approved: 36</div>
+                  <div class="bg-slate-900 py-1 rounded text-slate-300">SQL Connected</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Content Body -->
+            <div class="p-6 sm:p-8">
+              <h3 class="font-display font-bold text-2xl text-white group-hover:text-amber-400 transition-colors">
+                Village Management System (Windows App - C#)
+              </h3>
+              <p class="text-slate-300 text-sm sm:text-base leading-relaxed mt-3">
+                A comprehensive Windows desktop GUI application developed using C# and the .NET Framework. Designed to modernize village administration, it provides intuitive Windows Forms interfaces, real-time SQL Server CRUD operations, dynamic DataGridView filtering, and structured status reporting.
+              </p>
+
+              <!-- Key Features List -->
+              <ul class="mt-5 space-y-2 text-sm text-slate-400">
+                <li class="flex items-center gap-2">
+                  <i data-lucide="check" class="w-4 h-4 text-amber-400 shrink-0"></i>
+                  <span>User-friendly multi-form GUI with secure authentication &amp; role dashboards</span>
+                </li>
+                <li class="flex items-center gap-2">
+                  <i data-lucide="check" class="w-4 h-4 text-amber-400 shrink-0"></i>
+                  <span>Full CRUD operations backed by SQL Server &amp; parameterized ADO.NET queries</span>
+                </li>
+                <li class="flex items-center gap-2">
+                  <i data-lucide="check" class="w-4 h-4 text-amber-400 shrink-0"></i>
+                  <span>Instant search, supervisor assignment, and research evaluation tracking</span>
+                </li>
+              </ul>
+
+              <!-- Tech Stack Tags -->
+              <div class="flex flex-wrap gap-2 mt-6">
+                <span class="px-2.5 py-1 rounded-md bg-slate-950 border border-slate-800 font-mono text-xs text-amber-400">C#</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-950 border border-slate-800 font-mono text-xs text-slate-300">.NET WinForms</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-950 border border-slate-800 font-mono text-xs text-slate-300">MS SQL Server</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-950 border border-slate-800 font-mono text-xs text-slate-300">ADO.NET</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card Footer Action -->
+          <div class="px-6 sm:px-8 py-4 bg-slate-950/60 border-t border-slate-800 flex items-center justify-between gap-4">
+            <button onclick="openProjectModal('csharp')" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-amber-500/15 hover:bg-amber-500 text-amber-400 hover:text-obsidian border border-amber-500/30 font-semibold text-sm transition-all">
+              <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+              <span>Interactive GUI Preview &amp; Details</span>
+            </button>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- ==================== CURRICULUM VITAE (CV) BANNER ==================== -->
+      <div class="mt-14 p-6 sm:p-8 rounded-2xl bg-gradient-to-r from-slate-900 via-slate-900 to-emerald-950/40 border border-emerald-500/30 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div class="space-y-2 max-w-2xl">
+          <div class="inline-flex items-center gap-2 text-xs font-mono text-emerald-400 uppercase tracking-wider">
+            <i data-lucide="file-badge" class="w-4 h-4"></i>
+            <span>Curriculum Vitae</span>
+          </div>
+          <h3 class="font-display font-bold text-2xl text-white">Need a Printable Copy of My Resume?</h3>
+          <p class="text-slate-300 text-sm sm:text-base">
+            View or download my latest CV, including my education, technical skills, and academic projects.
+          </p>
+        </div>
+
+        <a href="assets/Mahir_Abdullah_CV.pdf" target="_blank" rel="noopener" download class="shrink-0 inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-obsidian font-semibold text-sm sm:text-base shadow-lg shadow-emerald-500/20 transition-all active:scale-95">
+          <i data-lucide="download" class="w-5 h-5"></i>
+          <span>Open &amp; Download CV</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CONTACT US SECTION ==================== -->
+  <section id="contact" class="py-20 px-4 sm:px-6 lg:px-8 border-t border-slate-800/70 bg-slate-950/50">
+    <div class="max-w-6xl mx-auto">
+      <div class="mb-12">
+        <span class="font-mono text-xs uppercase tracking-widest text-emerald-400">// 05. Get In Touch</span>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mt-2">Contact Us</h2>
+        <p class="text-slate-400 text-sm sm:text-base mt-2 max-w-2xl">
+          Have a question about my Student Campus Registration Systems, university coursework, or internship availability? Send a message below.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        
+        <!-- Left Column: Direct Contact Info Cards -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="p-5 rounded-2xl bg-slate-900/90 border border-slate-800 flex items-start gap-4">
+            <div class="w-11 h-11 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center shrink-0">
+              <i data-lucide="mail" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h4 class="font-semibold text-white text-sm">Email Address</h4>
+              <p class="text-slate-400 text-sm mt-0.5 font-mono">abdullahmahir722@gmail.com</p>
+              <button onclick="copyEmail()" class="mt-2 inline-flex items-center gap-1.5 text-xs font-mono text-emerald-400 hover:text-emerald-300">
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                <span id="copy-email-text">Copy Email</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-slate-900/90 border border-slate-800 flex items-start gap-4">
+            <div class="w-11 h-11 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center shrink-0">
+              <i data-lucide="github" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h4 class="font-semibold text-white text-sm">GitHub Repositories</h4>
+              <p class="text-slate-400 text-sm mt-0.5 font-mono">github.com/abdullahMahir2003</p>
+              <p class="text-xs text-slate-500 mt-1">Source code for Java &amp; C# projects</p>
+            </div>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-slate-900/90 border border-slate-800 flex items-start gap-4">
+            <div class="w-11 h-11 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center shrink-0">
+              <i data-lucide="map-pin" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h4 class="font-semibold text-white text-sm">University of Vavuniya</h4>
+              <p class="text-slate-400 text-sm mt-0.5">Sri Lanka</p>
+              <p class="text-xs text-slate-500 mt-1">Open to on-site &amp; remote opportunities</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Interactive Contact Form -->
+        <div class="lg:col-span-7">
+          <form id="contact-form" class="p-6 sm:p-8 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label for="name" class="block text-xs font-mono uppercase tracking-wider text-slate-400 mb-2">Your Name *</label>
+                <input type="text" id="name" required placeholder="John Doe"
+                  class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-white placeholder-slate-600 text-sm focus:outline-none focus:border-emerald-500 transition-colors" />
+              </div>
+              <div>
+                <label for="email" class="block text-xs font-mono uppercase tracking-wider text-slate-400 mb-2">Email Address *</label>
+                <input type="email" id="email" required placeholder="john@example.com"
+                  class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-white placeholder-slate-600 text-sm focus:outline-none focus:border-emerald-500 transition-colors" />
+              </div>
+            </div>
+
+            <div>
+              <label for="subject" class="block text-xs font-mono uppercase tracking-wider text-slate-400 mb-2">Subject *</label>
+              <input type="text" id="subject" required placeholder="Inquiry regarding Student Research System / Internship"
+                class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-white placeholder-slate-600 text-sm focus:outline-none focus:border-emerald-500 transition-colors" />
+            </div>
+
+            <div>
+              <label for="message" class="block text-xs font-mono uppercase tracking-wider text-slate-400 mb-2">Message *</label>
+              <textarea id="message" rows="4" required placeholder="Write your message here..."
+                class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-white placeholder-slate-600 text-sm focus:outline-none focus:border-emerald-500 transition-colors resize-none"></textarea>
+            </div>
+
+            <button type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-obsidian font-semibold text-sm shadow-lg shadow-emerald-500/20 transition-all active:scale-95">
+              <span>Send Message</span>
+              <i data-lucide="send" class="w-4 h-4"></i>
+            </button>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="py-10 px-4 sm:px-6 lg:px-8 border-t border-slate-800/80 bg-obsidian">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-2">
+        <span class="font-display font-bold text-white">Personal<span class="text-emerald-400">Portfolio</span></span>
+        <span class="text-slate-600">•</span>
+        <span class="text-xs text-slate-400 font-mono">Built with Java &amp; C# Passion</span>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-6 text-xs font-mono text-slate-400">
+        <a href="#home" class="hover:text-emerald-400 transition-colors">Home</a>
+        <a href="#about" class="hover:text-emerald-400 transition-colors">About</a>
+        <a href="#education" class="hover:text-emerald-400 transition-colors">Education</a>
+        <a href="#skills" class="hover:text-emerald-400 transition-colors">Skills</a>
+        <a href="#contact" class="hover:text-emerald-400 transition-colors">Contact Us</a>
+      </div>
+
+      <p class="text-xs text-slate-500">&copy; 2026 Mahir Abdullah. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- ==================== INTERACTIVE PROJECT PREVIEW MODAL ==================== -->
+  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl animate-fadeIn">
+      <div class="px-6 py-4 bg-slate-950 border-b border-slate-800 flex items-center justify-between">
+        <h3 id="modal-project-title" class="font-display font-bold text-lg text-white">Project Details</h3>
+        <button onclick="closeProjectModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="modal-project-body" class="p-6 space-y-4 max-h-[75vh] overflow-y-auto">
+        <!-- Populated dynamically via JS -->
+      </div>
+      <div class="px-6 py-4 bg-slate-950 border-t border-slate-800 flex justify-end">
+        <button onclick="closeProjectModal()" class="px-5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-sm font-medium">
+          Close Preview
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION (REPLACES ALERT) ==================== -->
+  <div id="toast-notification" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="flex items-center gap-3 px-5 py-3.5 rounded-xl bg-slate-900 border border-emerald-500/50 text-white shadow-2xl">
+      <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-400 shrink-0"></i>
+      <span id="toast-message" class="text-sm font-medium">Message sent successfully!</span>
+    </div>
+  </div>
+
+  <!-- ==================== INTERACTIVE JAVASCRIPT ==================== -->
+  <script>
+    // Initialize Lucide Icons
+    lucide.createIcons();
+
+    // Mobile Navigation Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    mobileNavLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+      });
+    });
+
+    // Active Navigation Link Highlight on Scroll
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-link');
+
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop - 120;
+        if (window.scrollY >= sectionTop) {
+          current = section.getAttribute('id');
+        }
+      });
+
+      navLinks.forEach(link => {
+        link.classList.remove('text-emerald-400');
+        link.classList.add('text-slate-300');
+        if (link.getAttribute('href') === `#${current}`) {
+          link.classList.remove('text-slate-300');
+          link.classList.add('text-emerald-400');
+        }
+      });
+    });
+
+    // Toast Notification Helper (Custom UI instead of alert)
+    function showToast(message) {
+      const toast = document.getElementById('toast-notification');
+      const toastMsg = document.getElementById('toast-message');
+      toastMsg.textContent = message;
+      toast.classList.remove('translate-y-24', 'opacity-0');
+      setTimeout(() => {
+        toast.classList.add('translate-y-24', 'opacity-0');
+      }, 3500);
+    }
+
+    // Copy Email Helper using execCommand fallback
+    function copyEmail() {
+      const emailText = 'abdullahmahir722@gmail.com';
+      const tempInput = document.createElement('input');
+      tempInput.value = emailText;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+
+      const label = document.getElementById('copy-email-text');
+      label.textContent = 'Copied!';
+      showToast('Email address copied to clipboard!');
+      setTimeout(() => {
+        label.textContent = 'Copy Email';
+      }, 2500);
+    }
+
+    // Contact Form Submission Handler
+    document.getElementById('contact-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const senderName = document.getElementById('name').value.trim();
+      showToast(`Thank you, ${senderName}! Your message has been received.`);
+      this.reset();
+    });
+
+    // Interactive Project Modal Data & Logic
+    const projectDetails = {
+      java: {
+        title: 'Student Research System — Java Console Architecture',
+        content: `
+          <div class="space-y-4">
+            <p class="text-sm text-slate-300 leading-relaxed">
+              This console application demonstrates clean Object-Oriented software engineering in Java. It separates domain entities (<code class="text-emerald-400">Student</code>, <code class="text-emerald-400">Sign up Form & Login Form</code>, <code class="text-emerald-400">Admin</code>) from service managers and data persistence handlers.
+            </p>
+            <div class="rounded-xl bg-obsidian border border-slate-800 p-4 font-mono text-xs text-slate-300 space-y-1.5">
+              <div class="text-emerald-400 font-bold">==============================================</div>
+              <div class="text-white font-bold">   UNIVERSITY STUDENT REGISTRATION SYSTEM (CLI)   </div>
+              <div class="text-emerald-400 font-bold">==============================================</div>
+              <div>1. Submit New Student Registration</div>
+              <div>2. View All Registered Students</div>
+              <div>3. Update Student Information</div>
+              <div>4. Delete Student Record</div>
+              <div>5. Search Student by ID or Name</div>
+              <div>0. Save &amp; Exit System</div>
+              <div class="text-amber-400 pt-2">Enter choice &gt; 2</div>
+              <div class="text-slate-400">[ID: STUD-104] "John Doe" | Status: ACTIVE</div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+              <div class="p-3 rounded-xl bg-slate-950 border border-slate-800">
+                <strong class="text-emerald-400 block mb-1">OOP Principles Applied</strong>
+                Encapsulation of student records, inheritance for user roles, and ArrayList/HashMap collections for fast lookups.
+              </div>
+              <div class="p-3 rounded-xl bg-slate-950 border border-slate-800">
+                <strong class="text-amber-400 block mb-1">Data Persistence</strong>
+                Automatic saving/loading of research records ensuring zero data loss between console sessions.
+              </div>
+            </div>
+          </div>
+        `
+      },
+      csharp: {
+        title: 'Village Managment System — C# Windows Desktop App',
+        content: `
+          <div class="space-y-4">
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Built with C# and .NET Windows Forms, this desktop solution replaces manual spreadsheets with a centralized, database-backed GUI for village management departments.
+            </p>
+            <div class="rounded-xl bg-obsidian border border-slate-800 p-4 space-y-3">
+              <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+                <span class="font-mono text-xs text-amber-400 font-semibold">WinForms Module Breakdown</span>
+                <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400">SQL Server Connected</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs text-slate-300">
+                <div class="p-2.5 rounded-lg bg-slate-900 border border-slate-800">
+                  <strong class="text-white">frmLogin &amp; Dashboard:</strong> Role-based login screen routing to Admin/Coordinator panels.
+                </div>
+                <div class="p-2.5 rounded-lg bg-slate-900 border border-slate-800">
+                  <strong class="text-white">frmVillageManager:</strong> Add, update, delete, and validate village member information.
+                </div>
+                <div class="p-2.5 rounded-lg bg-slate-900 border border-slate-800">
+                  <strong class="text-white">Live DataGridView:</strong> Real-time keyword filtering by student ID, supervisor, or status.
+                </div>
+                <div class="p-2.5 rounded-lg bg-slate-900 border border-slate-800">
+                  <strong class="text-white">ADO.NET Data Layer:</strong> Parameterized SQL queries preventing SQL injection.
+                </div>
+              </div>
+            </div>
+          </div>
+        `
+      }
+    };
+
+    function openProjectModal(type) {
+      const modal = document.getElementById('project-modal');
+      const titleEl = document.getElementById('modal-project-title');
+      const bodyEl = document.getElementById('modal-project-body');
+
+      titleEl.textContent = projectDetails[type].title;
+      bodyEl.innerHTML = projectDetails[type].content;
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeProjectModal() {
+      const modal = document.getElementById('project-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // CV Modal Open / Close
+    function openCvModal() {
+      const modal = document.getElementById('cv-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeCvModal() {
+      const modal = document.getElementById('cv-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // Close modals when clicking outside backdrop
+    window.addEventListener('click', (e) => {
+      const projectModal = document.getElementById('project-modal');
+      const cvModal = document.getElementById('cv-modal');
+      if (e.target === projectModal) closeProjectModal();
+      if (e.target === cvModal) closeCvModal();
+    });
+  </script>
+</body>
+</html>
